@@ -8,7 +8,7 @@ The Wrangler configuration targets the Cloudflare Pages project named `portfolio
 
 `wrangler.jsonc` is the source of truth for Pages configuration once used in a deployment. Confirm the project name matches the existing Pages project before deploying.
 
-The observability settings enable persisted invocation logs. This portfolio currently serves static files only, so it has no Worker invocations to log; invocation logs will apply if Pages Functions are added.
+Pages Wrangler configuration does not support the `observability` key, so configure observability in the Cloudflare dashboard instead. This portfolio currently serves static files only; invocation logs require Pages Functions.
 
 To publish manually with Wrangler from the repository root:
 
