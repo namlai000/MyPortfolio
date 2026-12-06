@@ -4,17 +4,16 @@ A responsive static portfolio built from the CV. The public site is in `public/`
 
 ## Cloudflare Pages
 
-For automatic deployments, connect this GitHub repository to a **Cloudflare Pages** project and set:
+The Wrangler configuration targets the Cloudflare Pages project named `portfolio` and publishes `public/`. When using Git integration, leave the build command blank and use `public` as the build output directory. Pushes to the configured production branch will deploy automatically.
 
-- **Build command:** leave blank (there is no build step)
-- **Build output directory:** `public`
+`wrangler.jsonc` is the source of truth for Pages configuration once used in a deployment. Confirm the project name matches the existing Pages project before deploying.
 
-Cloudflare Pages will publish the contents of `public/` on each push to the configured production branch. Preview branches can be enabled in the Pages project settings.
+The observability settings enable persisted invocation logs. This portfolio currently serves static files only, so it has no Worker invocations to log; invocation logs will apply if Pages Functions are added.
 
-To publish manually with Wrangler, use the Pages command (replace the placeholder with your existing Pages project name):
+To publish manually with Wrangler from the repository root:
 
 ```sh
-npx wrangler pages deploy public --project-name YOUR_PAGES_PROJECT_NAME
+npx wrangler pages deploy
 ```
 
-`npx wrangler deploy` deploys a Cloudflare Worker; it is not the deployment command for this static Pages site. You do not need a build or install step.
+`npx wrangler deploy` deploys a Cloudflare Worker; use `wrangler pages deploy` for this Pages project. No build or install step is needed.
