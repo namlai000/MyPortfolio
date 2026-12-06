@@ -2,20 +2,16 @@
 
 A responsive static portfolio built from the CV. The public site is in `public/`; the source CV stays outside that directory and is not included in deployments.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-The Wrangler configuration targets the Cloudflare Pages project named `portfolio` and publishes `public/`. When using Git integration, leave the build command blank and use `public` as the build output directory. Pushes to the configured production branch will deploy automatically.
+This portfolio is deployed as a **Worker with static assets**, not as a Pages project. Wrangler publishes the contents of `public/` under the Worker named `portfolio`.
 
-`wrangler.jsonc` is the source of truth for Pages configuration once used in a deployment. Confirm the project name matches the existing Pages project before deploying.
-
-Pages Wrangler configuration does not support the `observability` key, so configure observability in the Cloudflare dashboard instead. This portfolio currently serves static files only; invocation logs require Pages Functions.
-
-To publish manually with Wrangler from the repository root:
+Set the Cloudflare build deploy command to:
 
 ```sh
-npx wrangler pages deploy
+npx wrangler deploy
 ```
 
-`npx wrangler deploy` deploys a Cloudflare Worker; use `wrangler pages deploy` for this Pages project. No build or install step is needed.
+The build environment needs `CLOUDFLARE_API_TOKEN` set as a secret with permission to edit Workers in the account that owns the deployment. Do not commit the token.
 
-2026
+The Wrangler config enables observability. This site serves static assets without running Worker code, so invocation logs may not include ordinary asset requests.
