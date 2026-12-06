@@ -17,3 +17,5 @@ npx wrangler pages deploy
 ```
 
 `npx wrangler deploy` deploys a Cloudflare Worker; use `wrangler pages deploy` for this Pages project. No build or install step is needed.
+
+2026
