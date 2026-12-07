@@ -366,6 +366,33 @@ h1 {
   animation: rise 0.6s 0.32s ease both;
 }
 
+/* certification strip under hero actions */
+.hero-creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: -22px 0 20px;
+  animation: rise 0.6s 0.28s ease both;
+}
+
+.hero-creds-label {
+  margin-right: 3px;
+  color: var(--color-primary-soft);
+  font: 500 9.5px var(--code);
+  letter-spacing: 0.14em;
+}
+
+.hero-creds span:not(.hero-creds-label) {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(9, 9, 12, 0.4);
+  color: var(--subtle);
+  font: 500 9.5px var(--code);
+  letter-spacing: 0.06em;
+}
+
 .hero-stack span {
   padding: 6px 12px;
   border: 1px solid var(--line);
@@ -788,6 +815,17 @@ h1 {
   line-height: 1.65;
 }
 
+/* full-width AI spotlight card */
+.expertise-card-wide {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 107, 44, 0.32);
+  background: linear-gradient(120deg, rgba(255, 107, 44, 0.09), rgba(255, 255, 255, 0.02) 55%);
+}
+
+.expertise-card-wide h3 {
+  font-size: 18px;
+}
+
 .toolbelt {
   display: flex;
   flex-wrap: wrap;
@@ -1041,6 +1079,21 @@ h1 {
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.7;
+}
+
+.contact-panel .contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: none;
+  margin: 0 auto 24px;
+  padding: 8px 16px;
+  border: 1px solid rgba(61, 220, 151, 0.35);
+  border-radius: var(--radius-pill);
+  background: rgba(61, 220, 151, 0.07);
+  color: var(--color-green);
+  font: 500 10.5px var(--code);
+  letter-spacing: 0.1em;
 }
 
 .contact-links {
