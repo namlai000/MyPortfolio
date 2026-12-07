@@ -1,26 +1,51 @@
-# Chou Tùng Đạt — Portfolio
+# Portfolio — Chou Tùng Đạt
 
-A responsive static portfolio built from the CV. The public site is in `public/`; the source CV stays outside that directory and is not included in deployments.
+Personal portfolio site for a Cloud, DevOps & Applied AI engineer, built as a
+React + TypeScript app on Cloudflare Workers.
 
-## Design
+## Stack
 
-Modern dark "obsidian" direction: deep near-black surfaces, aurora glow accents, glass-style cards, and the signature orange brand accent (`#ff6b2c`) used for gradients and highlights.
+- **React 19 + TypeScript + Vite** scaffolded with `npm create cloudflare@latest` (default React template, Workers platform)
+- **Cloudflare Workers + Static Assets** via `@cloudflare/vite-plugin` — the Worker in `worker/index.ts` handles `/api/*`; the built site in `dist/client` is served as assets
+- **Design system**: dark "obsidian" theme with orange accent — tokens in `src/styles/design-tokens.css`, all component styling in `src/styles/styles.css` (ported from the original static site)
+- Fonts: Space Grotesk / Inter / JetBrains Mono via Google Fonts
 
-- **Typography**: Space Grotesk (display), Inter (body), JetBrains Mono (labels) via Google Fonts.
-- **Design tokens**: shared CSS variables live in `public/design-tokens.css`.
-- **Interactions**: `public/main.js` handles the typewriter hero greeting, scroll-reveal animations (IntersectionObserver), the sticky header state, and the mobile menu. All motion respects `prefers-reduced-motion`.
-- **Sections**: hero with typewriter "Hello, I'm…" greeting and animated deployment terminal, impact stats, bento-style project grid, categorized skills badges, expertise cards, about + certifications, and contact panel.
+## Structure
 
-## Cloudflare Workers
-
-This portfolio is deployed as a **Worker with static assets**, not as a Pages project. Wrangler publishes the contents of `public/` under the Worker named `portfolio`.
-
-Set the Cloudflare build deploy command to:
-
-```sh
-npx wrangler deploy
+```
+index.html               # HTML shell (meta, OG tags, fonts)
+src/
+  main.tsx               # React entry, imports styles
+  App.tsx                # section composition + scroll-reveal observer
+  components/
+    Header.tsx           # sticky header, scroll state, mobile menu
+    Hero.tsx             # typewriter "Hello, I'm…" greeting + deployment terminal
+    Stats.tsx            # impact stats band
+    Work.tsx             # project cards (data-driven)
+    Skills.tsx           # categorized skill badges with staggered reveal
+    Expertise.tsx        # expertise cards + applied-AI spotlight + toolbelt
+    About.tsx            # bio, education, certifications, languages
+    Contact.tsx          # email / GitHub / Facebook cards + availability pill
+    Footer.tsx
+  styles/                # design tokens + full stylesheet
+worker/index.ts          # Cloudflare Worker entry (API stub)
+wrangler.jsonc           # Workers config (name: "portfolio")
 ```
 
-The build environment needs `CLOUDFLARE_API_TOKEN` set as a secret with permission to edit Workers in the account that owns the deployment. Do not commit the token.
+## Commands
 
-The Wrangler config enables observability. This site serves static assets without running Worker code, so invocation logs may not include ordinary asset requests.
+```sh
+npm run dev       # local dev server (Vite + Cloudflare runtime)
+npm run build     # type-check + production build
+npm run preview   # build + serve the production bundle locally
+npm run deploy    # build + deploy to Cloudflare Workers
+```
+
+All motion respects `prefers-reduced-motion`.
+
+## History
+
+This site started as a static HTML/CSS/JS site in `public/`. It was ported to
+React component-by-component (interactions from the old `public/main.js` now
+live in React hooks). The original static version is preserved in git history
+(commit before the React migration).
