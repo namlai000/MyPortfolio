@@ -4,7 +4,12 @@ A responsive static portfolio built from the CV. The public site is in `public/`
 
 ## Design
 
-The visual direction is inspired by getdesign's Cursor system: warm light surfaces, restrained orange accents, fine borders, and subtle motion. Shared CSS variables are in `public/design-tokens.css`.
+Modern dark "obsidian" direction: deep near-black surfaces, aurora glow accents, glass-style cards, and the signature orange brand accent (`#ff6b2c`) used for gradients and highlights.
+
+- **Typography**: Space Grotesk (display), Inter (body), JetBrains Mono (labels) via Google Fonts.
+- **Design tokens**: shared CSS variables live in `public/design-tokens.css`.
+- **Interactions**: `public/main.js` handles the typewriter hero greeting, scroll-reveal animations (IntersectionObserver), the sticky header state, and the mobile menu. All motion respects `prefers-reduced-motion`.
+- **Sections**: hero with typewriter "Hello, I'm…" greeting and animated deployment terminal, impact stats, bento-style project grid, categorized skills badges, expertise cards, about + certifications, and contact panel.
 
 ## Cloudflare Workers
 
